@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>3N-GARAGE</title>
+    <style>
+        /* Global Reset */
+        html,
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Lucida Bright;
+            color: #222;
+            background: #dfddd5;
+            line-height: 1.6;
+        }
+
+        /* Container */
+        .container {
+            max-width: 2500px;
+            margin: 0 auto;
+            padding-left: 40px;
+            padding-right: 40px;
+        }
+
+        /* Header / Navbar */
+        .site-header {
+            background: #202020;
+            color: #fff;
+            width: 100vw;
+            position: relative;
+            left: 50%;
+            right: 50%;
+            margin-left: -50vw;
+            margin-right: -50vw;
+        }
+
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 0;
+        }
+
+        .logo img {
+            display: block;
+            width: 160px;
+            height: auto;
+        }
+
+        .site-header nav a {
+            color: #fff;
+            font-weight: bold;
+            text-decoration: none;
+            transition: color 0.15s ease;
+            padding: 6px 12px;
+            border-radius: 4px;
+        }
+
+        .site-header nav a:hover {
+            color: #eecb2b;
+            background: #2222;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            padding-left: 0;
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: stretch;
+            padding: 30px;
+            margin: 24px 0;
+            background: linear-gradient(180deg, #fff9e6 0%, #f1e2a8 100%);
+            border-radius: 10px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+        }
+
+        .hero-text {
+            order: 1;
+        }
+
+        .hero-text h1 {
+            font-size: 50px;
+            line-height: 1.05;
+            color: #111;
+            margin-bottom: 12px;
+        }
+
+        .hero-text p {
+            color: #000000;
+            margin-bottom: 18px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #eecb2b;
+            color: #111;
+            padding: 12px 22px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .btn:hover {
+            background: #d4aa1f;
+            color: #000;
+        }
+
+        .ilustrasi {
+            order: 2;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+
+        .ilustrasi img {
+            width: 100%;
+            max-width: 1000px;
+            height: auto;
+            display: block;
+            border-radius: 8px;
+            margin-top: 8px;
+        }
+
+        /* Katalog Grid */
+        .catalog {
+            margin: 36px 0;
+        }
+
+        .section-title {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: #111;
+            text-align: center;
+        }
+
+        .catalog-grid {
+            display: grid;
+            gap: 18px;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        }
+
+        .catalog-card {
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.06);
+            position: relative;
+            transition: transform .18s, box-shadow .18s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-bottom: 12px;
+        }
+
+        .catalog-card img {
+            display: block;
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .catalog-caption {
+            padding: 12px;
+            font-weight: bold;
+            color: #222;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.98));
+            text-align: center;
+        }
+
+        .catalog-card:hover {
+            transform: translateY(-6px) scale(1.02);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+        }
+
+        /* Review Section */
+        #review {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 40px 0;
+        }
+
+        #review .section-title {
+            text-align: center;
+        }
+
+        #review img {
+            display: block;
+            margin: 0 auto;
+            max-width: 1000px;
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #ffffff;
+        }
+
+        /* Footer */
+        .site-footer {
+            background: #202020;
+            color: #eecb2b;
+            width: 100vw;
+            left: 50%;
+            right: 50%;
+            margin-left: -50vw;
+            margin-right: -50vw;
+            position: relative;
+            text-align: center;
+            margin-top: 40px;
+            padding: 0;
+        }
+
+        .site-footer .container {
+            padding: 30px 25px 30px 40px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .footer-contact {
+            margin-bottom: 18px;
+        }
+
+        .contact-row {
+            display: flex;
+            gap: 32px;
+            justify-content: center;
+            margin-bottom: 28px;
+            flex-wrap: wrap;
+        }
+
+        .contact-card {
+            display: flex;
+            align-items: center;
+            background: #eecb2b;
+            color: #202020;
+            border-radius: 10px;
+            box-shadow: 0 2px 7px #2222;
+            padding: 15px 26px;
+            min-width: 210px;
+            max-width: 300px;
+            margin-top: 7px;
+            gap: 12px;
+            transition: box-shadow .18s, background .18s;
+        }
+
+        .contact-card:hover {
+            box-shadow: 0 8px 28px #353433aa;
+            background: #ffffff;
+            color: #030303;
+        }
+
+        .contact-icon {
+            width: 36px;
+            height: 36px;
+            object-fit: contain;
+            display: inline-block;
+            margin-right: 3px;
+        }
+
+        .contact-card a {
+            color: #202020;
+            background-color: #eecb2b;
+            font-weight: 700;
+            text-decoration: underline;
+            font-size: 1.05em;
+            word-break: break-all;
+            transition: color .22s, background .22s;
+        }
+
+        .contact-card a:hover {
+            color: #eecb2b;
+            background: #fffefa;
+            text-decoration: none;
+        }
+
+        .map-embed {
+            margin-top: 10px;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        /* Responsive */
+        @media (min-width: 1000px) {
+            .hero {
+                flex-direction: row;
+                align-items: center;
+            }
+
+            .hero-text {
+                flex: 1 1 45%;
+                padding-right: 20px;
+            }
+
+            .ilustrasi {
+                flex: 1 1 55%;
+            }
+
+            .hero-text h1 {
+                font-size: 52px;
+            }
+        }
+
+        @media (max-width: 900px) {
+            #review img {
+                max-width: 95vw;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding-left: 10px;
+                padding-right: 10px;
+            }
+
+            .contact-row {
+                flex-direction: column;
+                gap: 16px;
+                align-items: center;
+            }
+
+            .contact-card {
+                min-width: 180px;
+                max-width: none;
+                width: 100%;
+                justify-content: flex-start;
+                padding: 12px 10px;
+            }
+
+            .catalog-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-text h1 {
+                font-size: 32px;
+            }
+
+            .site-header,
+            .site-footer {
+                margin-left: 0;
+                margin-right: 0;
+                left: 0;
+                right: 0;
+                width: 100vw;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="container navbar">
+            <div class="logo">
+                <img src="file:///C:/Users/raina/OneDrive/Desktop/3N%20GARAGE/logo%203n.jpg" alt="Logo 3N Garage" />
+            </div>
+
+            <nav>
+                <ul>
+                    <li><a href="#home">HOME</a></li>
+                    <li><a href="#home">BACKGROUND</a></li>
+                    <li><a href="#catalog">PRODUCT</a></li>
+                    <li><a href="#review">REVIEW</a></li>
+                    <li><a href="#contact">CONTACT</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- HERO SECTION -->
+        <section class="hero" id="home">
+            <div class="hero-text">
+                <h1>YOUR RIDE<br> OUR PRIDE</h1>
+                <p>
+                    3N Garage adalah bengkel yang didirikan secara mandiri oleh
+                    <strong>Bapak Samsul Bachri</strong> pada tahun 2018 yang berawal
+                    dari hobi dan minat di bidang otomotif.<br>
+                    Nama <strong>3N Garage</strong> diambil dari inisial ketiga anak
+                    pendirinya, sebagai bentuk kasih sayang dan semangat keluarga.
+                    Dengan modal awal dari hobi, bengkel ini berkembang menjadi tempat
+                    terpercaya untuk perawatan dan perbaikan kendaraan dengan pelayanan
+                    yang ramah dan profesional.
+                </p>
+                <a href="#catalog" class="btn">LEARN MORE</a>
+            </div>
+
+            <div class="hero-image ilustrasi">
+                <img src="file:///C:/Users/raina/OneDrive/Desktop/3N%20GARAGE/benner%20om%20yg%20rapih.jpg"
+                    alt="Ilustrasi 3N Garage" width="1000" />
+            </div>
+        </section>
+
+        <!-- KATALOG -->
+        <section class="catalog" id="catalog">
+            <h2 class="section-title">Katalog Layanan</h2>
+
+            <div class="catalog-grid">
+
+                <article class="catalog-card">
+                    <img src="https://lh3.googleusercontent.com/gps-cs-s/AG0ilSwXdSzy7Vf1sipn9bPdSFhEUwmIHig_hrFqyA5Zl58_BCEKQ8WRnQOYBM8YyPzdAbkJEam0-rVknT1pQOl9NWi7_J_p4qj7VZ77apJ_kP4lf0oHJVnSmR7FZP9jRH-iJcut1h8A=s1360-w1360-h1020-rw"
+                        alt="Detailing coating">
+                    <div class="catalog-caption">Detailing & Coating</div>
+                    <p>2-3 hari</p>
+                </article>
+
+                <article class="catalog-card">
+                    <img src=" https://lh3.googleusercontent.com/p/AF1QipNB3ctOfICZfEgQEIimnjeJbf4QVIYlG8voYsat=s1360-w1360-h1020-rw"
+                        alt="Spot Repaint">
+                    <div class="catalog-caption">Spot Repaint</div>
+                    <p>1-2 minggu</p>
+                </article>
+
+                <article class="catalog-card">
+                    <img src="https://lh3.googleusercontent.com/p/AF1QipNU1lYR0R2OFMcsySaEeEsdMySPI9ehF4XTMfhl=s1360-w1360-h1020-rw"
+                        alt="Perbaikan Panel">
+                    <div class="catalog-caption">Perbaikan Panel</div>
+                    <p>2 hari</p>
+                </article>
+
+                <article class="catalog-card">
+                    <img src=" https://lh3.googleusercontent.com/p/AF1QipNF2DJad701lU33hgrq4QvlJwDBMn160IGU_3uD=s1360-w1360-h1020-rw"
+                        alt="Detailing Interior">
+                    <div class="catalog-caption">Detailing Interior</div>
+                    <p>2 hari</p>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- REVIEW -->
+        <section id="review">
+            <h2 class="section-title">Review Customer</h2>
+            <img src="file:///C:/Users/raina/OneDrive/Desktop/3N%20GARAGE/review.jpg" alt="Review Customer"
+                class="full-width-image" />
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="container site-footer" id="contact">
+        <div class="footer-contact">
+            <h3>Contact Us</h3>
+
+            <div class="contact-row">
+
+                <div class="contact-card">
+                    <img src="https://i.pinimg.com/736x/05/e9/f9/05e9f976a950937802c78adebe07523f.jpg" alt="WhatsApp"
+                        class="contact-icon">
+                    <div>
+                        <span class="contact-label">WhatsApp:</span><br>
+                        <a class="contact-wa" href="https://wa.me/6282125668456" target="_blank">
+                            0821-2566-8456
+                        </a>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <img src="https://i.pinimg.com/1200x/3f/d7/1a/3fd71aac30bc0e3cfe793fa043cd3af3.jpg" alt="Instagram"
+                        class="contact-icon">
+                    <div>
+                        <span class="contact-label">Instagram:</span><br>
+                        <a class="contact-ig" href="https://instagram.com/3n.garage" target="_blank">
+                            @3n.garage
+                        </a>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <img src="https://i.pinimg.com/1200x/11/3a/14/113a14c1a414e5c211b106de5265292a.jpg" alt="Maps"
+                        class="contact-icon">
+                    <div>
+                        <span class="contact-label">Lokasi:</span><br>
+                        <a class="contact-maps" href="https://goo.gl/maps/PoR9YeGH2DLqUcmQ7" target="_blank">
+                            Google Maps
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="map-embed">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31728.803083175542!2d106.55946931083983!3d-6.250501799999984!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69fd1897bdc1cf%3A0x7794331d016877b6!2s3N%20Garage%20%C2%B0Paint%20specialist%20and%20Detailing%C2%B0!5e0!3m2!1sid!2sid!4v1763519992261!5m2!1sid!2sid"
+                    width="100%" height="200" style="border:0;" allowfullscreen="" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+
+        <p>&copy; 3N Garage — Semua hak cipta dilindungi.</p>
+    </footer>
+
+</body>
+
+</html>
